@@ -298,6 +298,7 @@ code { font: 14px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; back
     animation: rise-far 1s var(--ease) .34s both, shot-grow linear both;
     animation-timeline: auto, view(); animation-range: normal, entry 0% cover 45%;
   }
+  .hero .wrap > .shot:not(.full) { transform-origin: 50% 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
   @view-transition { navigation: none; }
