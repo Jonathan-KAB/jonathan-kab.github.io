@@ -74,7 +74,10 @@ p { margin: 0; }
 .app-card h2 { font-size: 26px; }
 .app-card .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 10px; }
 .tag { font-size: 13px; padding: 3px 10px; border-radius: 999px; background: var(--bg-soft); color: var(--muted); }
-.more { font-weight: 600; color: var(--accent); }
+.more { font-weight: 600; color: var(--accent); display: inline-flex; align-items: center; gap: 6px; }
+.arrow { width: 1.05em; height: 1.05em; fill: none; stroke: currentColor; stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s ease; }
+.app-card:hover .arrow { transform: translateX(3px); }
+.app-card[target="_blank"]:hover .arrow { transform: translate(2px, -2px); }
 /* Client work: one themed panel per client */
 .client-work { padding-top: 72px; }
 .client-work > h2 { font-size: clamp(26px, 3.4vw, 32px); margin-bottom: 24px; }
