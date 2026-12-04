@@ -56,3 +56,14 @@ function fitTab() {
 }
 fitTab();
 addEventListener("resize", fitTab);
+
+// While the page changes, let the sliding tab reach 2px past the header line, so the line never
+// peeks out under it. The class is on the old page as it's captured, and on the new one until the
+// transition ends.
+addEventListener("pageswap", (e) => { if (e.viewTransition) document.documentElement.classList.add("vt"); });
+addEventListener("pagereveal", (e) => {
+  if (!e.viewTransition) return;
+  document.documentElement.classList.add("vt");
+  e.viewTransition.finished.finally(() => document.documentElement.classList.remove("vt"));
+});
+addEventListener("pageshow", (e) => { if (e.persisted) document.documentElement.classList.remove("vt"); });

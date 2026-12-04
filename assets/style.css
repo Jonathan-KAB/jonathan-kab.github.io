@@ -94,6 +94,10 @@ p { margin: 0; }
 .page-hark .tab[aria-current="page"] { --tab-color: #4167f0; }
 .page-gauge .tab[aria-current="page"] { --tab-color: #261f55; }
 ::view-transition-group(active-tab) { animation-duration: .45s; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
+/* Keep the tab's snapshots at their real size while it slides, so their bottom edge stays on the
+   header line. (By default they're scaled to the new tab's width, which changes their height.) */
+html.vt .tab[aria-current="page"] { box-shadow: 0 2px 0 var(--tab-color); }   /* covers the header line under the sliding tab */
+::view-transition-old(active-tab), ::view-transition-new(active-tab) { inline-size: auto; block-size: 100%; inset: 0 auto auto 50%; translate: -50% 0; object-fit: none; }
 .site-footer { border-top: 1px solid var(--line); margin-top: 96px; padding: 28px 0 40px; font-size: 14px; color: var(--muted); }
 .site-footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
 
