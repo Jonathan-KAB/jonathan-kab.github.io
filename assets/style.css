@@ -75,6 +75,10 @@ p { margin: 0; }
 .app-card .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 10px; }
 .tag { font-size: 13px; padding: 3px 10px; border-radius: 999px; background: var(--bg-soft); color: var(--muted); }
 .more { font-weight: 600; color: var(--accent); }
+.client-work { padding-top: 72px; }
+.client-work > h2 { font-size: clamp(26px, 3.4vw, 32px); margin-bottom: 24px; }
+.client-work .app-card .art img { object-position: center; }
+@media (min-width: 761px) { .client-work .apps { grid-template-columns: repeat(2, 1fr); } }
 
 /* App hero */
 .hero { color: #fff; padding: 88px 0 0; overflow: hidden; }

@@ -4,7 +4,7 @@ The website for [Hark](https://github.com/Jonathan-KAB/hark) and [Gauge](https:/
 
 Plain HTML and CSS, with no build step. To preview it, run `python3 -m http.server` in this folder and open http://localhost:8000.
 
-- `index.html`: home page
+- `index.html`: home page, which also links to client work for The Weekend Market (the Photo Booth and Vendor Card, hosted elsewhere)
 - `hark/`, `gauge/`: one page for each app
 - `assets/`: stylesheet, script and images
 
