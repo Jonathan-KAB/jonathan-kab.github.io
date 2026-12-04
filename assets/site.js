@@ -32,3 +32,27 @@ if ("IntersectionObserver" in window) {
 } else {
   document.documentElement.classList.remove("js");
 }
+
+// Fill the current header tab with the hero's background, lined up with the hero below,
+// so the tab looks like the top of the page reaching into the header.
+const tab = document.querySelector('.tab[aria-current="page"]');
+const hero = document.querySelector(".hero");
+function fitTab() {
+  if (!tab || !hero) return;
+  const img = getComputedStyle(hero).backgroundImage;
+  const layers = img.split(/,(?![^(]*\))/).length;
+  const h = hero.getBoundingClientRect(), t = tab.getBoundingClientRect();
+  const heroTop = h.top + scrollY, tabTop = t.top;   // the header sits at the top of the page
+  const extra = Math.max(0, heroTop - tabTop) + 2;         // stretch the image up behind the tab
+  const x = h.left - (t.left + 1), y = heroTop - extra - (tabTop + 1);
+  const repeat = (v) => Array(layers).fill(v).join(", ");
+  const s = tab.style;
+  s.setProperty("--tab-img", img);
+  s.setProperty("--tab-size", repeat(`${h.width}px ${h.height + extra}px`));
+  s.setProperty("--tab-pos", repeat(`${x}px ${y}px`));
+  const footY = y - (t.height - 1 - 12);
+  s.setProperty("--foot-l-pos", repeat(`${x + 13}px ${footY}px`));
+  s.setProperty("--foot-r-pos", repeat(`${x - (t.width - 2)}px ${footY}px`));
+}
+fitTab();
+addEventListener("resize", fitTab);
