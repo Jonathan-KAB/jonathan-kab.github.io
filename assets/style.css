@@ -75,10 +75,44 @@ p { margin: 0; }
 .app-card .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 10px; }
 .tag { font-size: 13px; padding: 3px 10px; border-radius: 999px; background: var(--bg-soft); color: var(--muted); }
 .more { font-weight: 600; color: var(--accent); }
+/* Client work: one themed panel per client */
 .client-work { padding-top: 72px; }
 .client-work > h2 { font-size: clamp(26px, 3.4vw, 32px); margin-bottom: 24px; }
-.client-work .app-card .art img { object-position: center; }
-@media (min-width: 761px) { .client-work .apps { grid-template-columns: repeat(2, 1fr); } }
+.client { position: relative; overflow: hidden; border-radius: calc(var(--radius) + 8px); padding: clamp(28px, 5vw, 56px); }
+.client + .client { margin-top: 24px; }
+.client > * { position: relative; z-index: 1; }
+.client-head { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 40px; margin-bottom: clamp(28px, 4vw, 44px); }
+.client-head p { flex: 1 1 280px; max-width: 460px; font-size: 19px; }
+.client .app-card .art img { object-position: center; }
+@media (min-width: 761px) { .client .apps { grid-template-columns: repeat(2, 1fr); } }
+
+/* The Weekend Market: their green texture, monstera line art, cream and Fraunces Italic (SIL OFL) */
+@font-face { font-family: "Fraunces Soft"; src: url(weekend-market/fraunces-italic.woff2) format("woff2"); font-weight: 300 800; font-style: normal; font-display: swap; }
+.client-wm {
+  --wm-green: #186c37; --wm-deep: #0f4b25; --wm-bright: #34b44b; --wm-cream: #fdf6e7; --wm-ink: #14261b; --wm-soft: #4a5d51;
+  background: var(--wm-green) url(weekend-market/texture.webp) center / cover no-repeat;
+  color: var(--wm-cream); font-family: "Fraunces Soft", Georgia, serif; font-weight: 360;
+}
+.client-wm::before, .client-wm::after {
+  content: ""; position: absolute; z-index: 0; aspect-ratio: 720 / 698; pointer-events: none;
+  -webkit-mask: url(weekend-market/leaf.webp) center / contain no-repeat; mask: url(weekend-market/leaf.webp) center / contain no-repeat;
+  background: rgba(255, 255, 255, .12);
+}
+.client-wm::before { width: 420px; top: -150px; right: -90px; transform: rotate(20deg); }
+.client-wm::after { width: 520px; bottom: -220px; left: -170px; transform: rotate(152deg); background: rgba(255, 255, 255, .08); }
+.client-wm .client-logo { width: min(340px, 100%); filter: drop-shadow(0 6px 18px rgba(0, 0, 0, .25)); }
+.client-wm .client-head p { opacity: .92; }
+.client-wm .app-card { background: var(--wm-cream); border: 0; color: var(--wm-ink); box-shadow: 0 2px 4px rgba(0,0,0,.12), 0 18px 40px rgba(6, 40, 18, .35); }
+.client-wm .app-card h3 { font-size: 26px; font-weight: 700; letter-spacing: 0; }
+.client-wm .app-card p { color: var(--wm-soft); }
+.client-wm .more { color: var(--wm-green); font-weight: 700; }
+.client-wm .tag { background: #e7f0dd; color: var(--wm-deep); font-weight: 500; }
+
+@media (max-width: 560px) {
+  .client { border-radius: var(--radius); }
+  .client-head p { font-size: 17px; }
+  .client-wm::before { width: 260px; top: -90px; right: -80px; }
+}
 
 /* App hero */
 .hero { color: #fff; padding: 88px 0 0; overflow: hidden; }
