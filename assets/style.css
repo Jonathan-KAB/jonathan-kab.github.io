@@ -46,7 +46,7 @@ p { margin: 0; }
 /* Header and footer */
 .site-header { position: sticky; top: 0; z-index: 10; backdrop-filter: saturate(180%) blur(16px); -webkit-backdrop-filter: saturate(180%) blur(16px); background: color-mix(in srgb, var(--bg) 78%, transparent); border-bottom: 1px solid var(--line); view-transition-name: site-header; }
 .site-header .wrap { display: flex; align-items: stretch; gap: 24px; height: 60px; }
-.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--text); letter-spacing: -0.01em; }
+.brand { flex: none; display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--text); letter-spacing: -0.01em; }
 .brand:hover { text-decoration: none; }
 .brand img { width: 24px; height: 24px; transition: transform .4s var(--ease); }
 .brand:hover img { transform: rotate(-8deg) scale(1.08); }
@@ -241,6 +241,9 @@ code { font: 14px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; back
   .app-card .body { padding: 18px 20px 22px; }
   .site-footer { margin-top: 64px; }
 }
+/* Narrow phones: the logo and four tabs only just fit, so tighten the tabs, then drop their icons. */
+@media (max-width: 400px) { .tab { padding: 0 6px; gap: 5px; } }
+@media (max-width: 350px) { .tab .ico { display: none; } }
 
 /* Scroll gradients. Each page has its own colours: a gradient keyword in each heading
    that shifts as you scroll, and a band of colour that sweeps through section headings
@@ -305,3 +308,26 @@ code { font: 14px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; back
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .js [data-reveal] { opacity: 1; translate: none; }
 }
+
+/* "This site has been updated" button, shown by site.js after a new deploy */
+.update-bar {
+  position: fixed; z-index: 20; left: 0; right: 0; bottom: max(20px, env(safe-area-inset-bottom));
+  width: fit-content; max-width: calc(100% - 24px); margin-inline: auto;
+  display: flex; align-items: center; gap: 6px; padding: 6px 6px 6px 18px;
+  border: 1px solid var(--line); border-radius: 999px; background: var(--card); color: var(--text);
+  box-shadow: var(--shadow); font-size: 15px; line-height: 1.3;
+  animation: rise .5s var(--ease) backwards;   /* not "both": a held animation would block the fade-out */
+  transition: opacity .25s ease, translate .25s var(--ease);
+}
+.update-bar.out { opacity: 0; translate: 0 12px; }
+.update-bar span { margin-right: 6px; min-width: 0; }
+.update-bar button { flex: none; white-space: nowrap; font: inherit; cursor: pointer; border: 0; display: inline-flex; align-items: center; justify-content: center; }
+.update-go { gap: 7px; padding: 8px 16px; border-radius: 999px; font-weight: 600; color: #fff; background: linear-gradient(90deg, var(--g1), var(--g2)); }
+.update-go:hover { filter: brightness(1.08); }
+.update-go:hover .ico { transform: rotate(90deg); }
+.update-go .ico { width: 16px; height: 16px; transition: transform .4s var(--ease); }
+.update-close { width: 34px; height: 34px; border-radius: 50%; color: var(--muted); background: transparent; }
+.update-close:hover { color: var(--text); background: var(--bg-soft); }
+.update-close .ico { width: 16px; height: 16px; }
+.update-bar button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (prefers-color-scheme: dark) { .update-go { color: #0e0f13; } }   /* the dark-mode gradients are too light for white text */
